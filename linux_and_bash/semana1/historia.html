@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>História do Unix e do Linux</title>
+  <meta name="description" content="Origens e árvore genealógica do Unix, Projeto GNU, criação do Linux, papel do kernel vs. distribuição e diferenças entre Unix e Linux.">
+</head>
+<body>
+  <section id="quiz-deck"
+           data-title="História do Unix e do Linux"
+           data-description="Origens e árvore genealógica do Unix, Projeto GNU, criação do Linux, papel do kernel vs. distribuição e diferenças entre Unix e Linux.">
+
+    <article class="question-card" data-id="q1" data-topic="Origens e Árvore do Unix" data-difficulty="facil">
+      <div class="prompt">Qual mudança técnica fundamental em 1973 tornou o Unix capaz de ser portado para diferentes arquiteturas de hardware?</div>
+      <ul class="options">
+        <li data-option="A">A migração completa do código para scripts em shell Bash</li>
+        <li data-option="B" data-correct="true">A reescrita da maior parte do kernel na linguagem C</li>
+        <li data-option="C">A adoção obrigatória da licença GPLv2 pela AT&amp;T</li>
+        <li data-option="D">A substituição do kernel monolítico por um microkernel</li>
+      </ul>
+      <div class="tip">Pense na linguagem de alto nível criada por Dennis Ritchie no Bell Labs para evitar reescrever tudo em Assembly.</div>
+      <div class="explanation">Ken Thompson e Dennis Ritchie reescreveram o Unix em C em 1973. Antes disso, o sistema era escrito em Assembly de máquinas específicas (como o PDP-7/PDP-11), o que dificultava muito portá-lo para outros computadores.</div>
+    </article>
+
+    <article class="question-card" data-id="q2" data-topic="Origens e Árvore do Unix" data-difficulty="media">
+      <div class="prompt">Na árvore genealógica dos sistemas operacionais, como o <strong>Linux</strong> se relaciona historicamente com o Unix original da AT&amp;T (e linhagens como BSD e System V)?</div>
+      <ul class="options">
+        <li data-option="A">É um fork direto do código-fonte do BSD lançado nos anos 1980</li>
+        <li data-option="B">Deriva do código-fonte do AT&amp;T System V após a abertura da licença</li>
+        <li data-option="C" data-correct="true">É um sistema <em>Unix-like</em> reescrito do zero, inspirado no Unix e compatível com seus padrões</li>
+        <li data-option="D">É uma evolução do kernel Darwin utilizado no macOS</li>
+      </ul>
+      <div class="tip">Diferencie quem <em>descende diretamente do código</em> (BSD/Solaris/macOS) de quem foi <em>reimplementado de forma independente</em>.</div>
+      <div class="explanation">Diferente de linhagens como Solaris, AIX, FreeBSD e macOS (Darwin), que possuem raízes históricas no código original do Unix ou do BSD, o kernel Linux foi escrito do zero por Linus Torvalds em 1991 como um clone <em>Unix-like</em>.</div>
+    </article>
+
+    <article class="question-card" data-id="q3" data-topic="Diferenças entre Unix e Linux" data-difficulty="dificil">
+      <div class="prompt">Por que o <strong>macOS</strong> pode se apresentar oficialmente como um sistema Unix certificado, enquanto a maioria das distribuições Linux é classificada como <em>Unix-like</em>?</div>
+      <ul class="options">
+        <li data-option="A">Porque apenas sistemas com interface gráfica proprietária recebem o selo Unix</li>
+        <li data-option="B">Porque o Linux não suporta o conceito de permissões de arquivos nem pipes</li>
+        <li data-option="C" data-correct="true">Porque a Apple pagou e passou pela certificação formal da <em>Single UNIX Specification</em> (Open Group), associada à marca Unix</li>
+        <li data-option="D">Porque o kernel Linux não implementa chamadas de sistema (syscalls)</li>
+      </ul>
+      <div class="tip">O nome "UNIX" hoje é uma marca registrada gerenciada por um consórcio (The Open Group).</div>
+      <div class="explanation">Para usar oficialmente a marca UNIX, o sistema precisa ser submetido a testes formais e caros de conformidade com a <em>Single UNIX Specification</em> (SUS). A maioria das distros Linux é fortemente compatível com POSIX, mas não busca certificação paga (com exceções históricas pontuais).</div>
+    </article>
+
+    <article class="question-card" data-id="q4" data-topic="Projeto GNU e Criadores" data-difficulty="facil">
+      <div class="prompt">Qual era o objetivo principal do <strong>Projeto GNU</strong>, iniciado por Richard Stallman em 1983, e qual peça crucial ainda faltava para um sistema operacional completo em 1991?</div>
+      <ul class="options">
+        <li data-option="A">Criar um sistema proprietário para substituir o DOS; faltava o compilador GCC</li>
+        <li data-option="B" data-correct="true">Criar um sistema operacional livre compatível com Unix; faltava um kernel maduro (o Hurd ainda não estava pronto)</li>
+        <li data-option="C">Portar o Windows para servidores; faltava o shell Bash</li>
+        <li data-option="D">Desenvolver apenas bibliotecas gráficas; faltava o editor Emacs</li>
+      </ul>
+      <div class="tip">O GNU já tinha compilador (<code>gcc</code>), shell (<code>bash</code>), utilitários básicos e biblioteca C, mas faltava o coração do SO.</div>
+      <div class="explanation">O Projeto GNU já havia construído quase todo o <em>userland</em> livre necessário (GCC, Bash, coreutils, glibc, Emacs), mas seu próprio kernel (GNU Hurd) estava em desenvolvimento lento quando Linus Torvalds lançou o kernel Linux.</div>
+    </article>
+
+    <article class="question-card" data-id="q5" data-topic="Projeto GNU e Criadores" data-difficulty="facil">
+      <div class="prompt">O que motivou Linus Torvalds a criar e anunciar o kernel Linux em agosto de 1991?</div>
+      <ul class="options">
+        <li data-option="A">Um contrato comercial da IBM para substituir o AIX</li>
+        <li data-option="B">A compra da AT&amp;T pela Microsoft no início dos anos 1990</li>
+        <li data-option="C" data-correct="true">Um projeto pessoal/hobby em PCs x86 (386), motivado pelas limitações educacionais e de licença do MINIX</li>
+        <li data-option="D">Uma exigência direta de Richard Stallman para substituir imediatamente o Hurd</li>
+      </ul>
+      <div class="tip">Lembre do célebre e-mail na Usenet dizendo que era apenas um "hobby" para máquinas 386(486) AT clones.</div>
+      <div class="explanation">Linus usava o MINIX (criado por Andrew Tanenbaum para ensino), mas sentia falta de recursos e não podia distribuir modificações livremente. Ele então começou a escrever seu próprio kernel para PCs x86 e o anunciou em 1991 na Usenet.</div>
+    </article>
+
+    <article class="question-card" data-id="q6" data-topic="Projeto GNU e Criadores" data-difficulty="media">
+      <div class="prompt">Por que muitas pessoas da comunidade de software livre se referem ao sistema operacional como <strong>GNU/Linux</strong> em vez de apenas Linux?</div>
+      <ul class="options">
+        <li data-option="A">Porque Linux é o nome da interface gráfica e GNU é o nome do kernel</li>
+        <li data-option="B" data-correct="true">Porque um sistema utilizável combina o kernel Linux com diversas ferramentas e bibliotecas essenciais vindas do Projeto GNU</li>
+        <li data-option="C">Porque o Projeto GNU detém todos os direitos autorais do kernel Linux</li>
+        <li data-option="D">Porque apenas servidores usam Linux, enquanto desktops usam GNU</li>
+      </ul>
+      <div class="tip">Sozinho, o kernel não tem um shell, nem comandos como <code>ls</code>, <code>cp</code> ou compilador.</div>
+      <div class="explanation">O Linux é tecnicamente o <strong>kernel</strong>. A maioria das distribuições tradicionais junta o kernel Linux ao conjunto de ferramentas GNU (<code>glibc</code>, <code>coreutils</code>, <code>bash</code>, <code>gcc</code>) para formar um sistema operacional completo — daí o nome GNU/Linux.</div>
+    </article>
+
+    <article class="question-card" data-id="q7" data-topic="Papel do Kernel vs Distribuição" data-difficulty="facil">
+      <div class="prompt">Qual alternativa descreve corretamente o papel central de um <strong>kernel</strong> em um sistema operacional?</div>
+      <ul class="options">
+        <li data-option="A">Fornecer navegador, suíte de escritório e loja gráfica de aplicativos</li>
+        <li data-option="B" data-correct="true">Atuar como intermediário direto entre hardware e software, gerenciando CPU, memória, processos, dispositivos e chamadas de sistema</li>
+        <li data-option="C">Gerenciar exclusivamente repositórios remotos de pacotes <code>.deb</code> ou <code>.rpm</code></li>
+        <li data-option="D">Interpretar apenas scripts Bash escritos pelo usuário</li>
+      </ul>
+      <div class="tip">Pense na camada com privilégio máximo (<em>kernel space</em>) que controla quem acessa RAM, disco e CPU.</div>
+      <div class="explanation">O kernel é o núcleo privilegiado do sistema operacional: agenda processos na CPU, gerencia memória virtual, abstrai hardware via drivers, controla sistemas de arquivos e expõe serviços aos programas por meio de <em>system calls</em>.</div>
+    </article>
+
+    <article class="question-card" data-id="q8" data-topic="Papel do Kernel vs Distribuição" data-difficulty="media">
+      <div class="prompt">Qual é o propósito principal de uma <strong>distribuição Linux</strong> (como Debian, Ubuntu, Fedora ou Arch)?</div>
+      <ul class="options">
+        <li data-option="A">Reescrever o kernel em linguagens diferentes para cada público</li>
+        <li data-option="B">Impedir que programas em espaço de usuário acessem o terminal</li>
+        <li data-option="C" data-correct="true">Empacotar e integrar o kernel Linux com userland, gerenciador de pacotes, sistema de init, instalador e políticas de atualização/suporte</li>
+        <li data-option="D">Atuar apenas como um tema visual (wallpaper e ícones) sem impacto técnico</li>
+      </ul>
+      <div class="tip">Uma distro entrega o sistema "pronto para instalar, usar e manter atualizado".</div>
+      <div class="explanation">A distribuição reúne o kernel Linux, utilitários GNU/userland, sistema de inicialização (ex.: <code>systemd</code>), gerenciador de pacotes (<code>apt</code>, <code>dnf</code>, <code>pacman</code>), repositórios, patches de segurança e um ciclo de lançamento definido (fixo/LTS ou rolling release).</div>
+    </article>
+
+    <article class="question-card" data-id="q9" data-topic="Papel do Kernel vs Distribuição" data-difficulty="media">
+      <div class="prompt">Ubuntu, Fedora e Arch Linux utilizam o <strong>mesmo projeto de kernel (Linux)</strong>. O que explica as diferenças práticas no uso diário entre essas três distribuições?</div>
+      <ul class="options">
+        <li data-option="A">Cada uma só funciona em um fabricante exclusivo de processador</li>
+        <li data-option="B">Elas usam sistemas de arquivos incompatíveis com o padrão hierárquico Unix</li>
+        <li data-option="C" data-correct="true">Diferentes gerenciadores de pacotes, versões/configs do kernel e ferramentas, além do modelo de atualizações (LTS/fixo vs. rolling release)</li>
+        <li data-option="D">Apenas o Arch Linux permite compilar programas em C</li>
+      </ul>
+      <div class="tip">Compare <code>apt</code> vs <code>dnf</code> vs <code>pacman</code> e estabilidade conservadora vs pacotes sempre atualizados.</div>
+      <div class="explanation">Embora compartilhem a mesma base de kernel Linux, cada distribuição faz escolhas diferentes de empacotamento, configuração padrão, governança e ritmo de atualização — atendendo perfis distintos de desktop e servidor.</div>
+    </article>
+
+    <article class="question-card" data-id="q10" data-topic="Papel do Kernel vs Distribuição" data-difficulty="dificil">
+      <div class="prompt">Em termos de arquitetura de kernel, como o <strong>Linux</strong> se diferencia de um microkernel clássico como o <strong>MINIX</strong>?</div>
+      <ul class="options">
+        <li data-option="A">O Linux não permite carregar drivers sem recompilar todo o sistema operacional</li>
+        <li data-option="B" data-correct="true">O Linux é um kernel monolítico modular (serviços principais no kernel space com módulos carregáveis em runtime), enquanto o microkernel move drivers/serviços para o user space</li>
+        <li data-option="C">O Linux executa o escalonador de CPU inteiro dentro do navegador ou shell</li>
+        <li data-option="D">O microkernel exige que todos os programas sejam escritos em Assembly</li>
+      </ul>
+      <div class="tip">No Linux existe suporte a módulos carregáveis (arquivos <code>.ko</code> via <code>modprobe</code>), mesmo sendo monolítico.</div>
+      <div class="explanation">O Linux é <strong>monolítico modular</strong>: subsistemas críticos (arquivos, rede, drivers) rodam no mesmo espaço privilegiado do kernel para alto desempenho, mas podem ser carregados/descarregados dinamicamente como módulos. Já um microkernel isola mais serviços no <em>user space</em> via troca de mensagens.</div>
+    </article>
+
+    <article class="question-card" data-id="q11" data-topic="Diferenças entre Unix e Linux" data-difficulty="media">
+      <div class="prompt">Historicamente, qual combinação resume melhor as principais diferenças entre o <strong>Unix comercial tradicional</strong> e o <strong>Linux</strong>?</div>
+      <ul class="options">
+        <li data-option="A">Unix sempre foi livre e voltado a PCs domésticos; Linux sempre foi fechado e exclusivo de mainframes</li>
+        <li data-option="B" data-correct="true">Unix tradicional era tipicamente proprietário e atrelado a hardware/fornecedor específico; Linux nasceu livre (GPLv2), aberto e altamente portável para hardware comum</li>
+        <li data-option="C">Unix não possui conceito de múltiplos usuários; Linux introduziu isso em 2001</li>
+        <li data-option="D">Linux foi criado antes do Unix, nos anos 1960, no Bell Labs</li>
+      </ul>
+      <div class="tip">Pense em modelo de licença (proprietário vs GPLv2) e em hardware (workstations dedicadas vs PCs x86/ARM).</div>
+      <div class="explanation">Enquanto o Unix comercial (Solaris, AIX, HP-UX) costumava ser fechado, caro e amarrado a servidores/estações próprias, o Linux adotou a licença GPLv2 e o desenvolvimento aberto e colaborativo, rodando de microcontroladores e PCs até supercomputadores.</div>
+    </article>
+
+    <article class="question-card" data-id="q12" data-topic="Diferenças entre Unix e Linux" data-difficulty="dificil">
+      <div class="prompt">Qual é o papel do padrão <strong>POSIX</strong> na relação entre sistemas Unix e <em>Unix-like</em> (como distribuições Linux)?</div>
+      <ul class="options">
+        <li data-option="A">Forçar todas as distribuições a usar exatamente o mesmo gerenciador de pacotes</li>
+        <li data-option="B">Substituir o código do kernel por código interpretado em Python</li>
+        <li data-option="C" data-correct="true">Padronizar interfaces (APIs C, comandos de shell, comportamento de processos e arquivos) para garantir portabilidade entre sistemas compatíveis</li>
+        <li data-option="D">Impedir que programas de código aberto sejam executados em sistemas BSD</li>
+      </ul>
+      <div class="tip">Graças a esse padrão IEEE, um script escrito em <code>/bin/sh</code> portátil consegue rodar tanto em Linux quanto em BSD e macOS.</div>
+      <div class="explanation">O POSIX (<em>Portable Operating System Interface</em>) define interfaces comuns de sistema operacional, shell e utilitários. É graças à aderência ao POSIX que códigos C e shell scripts portáveis funcionam de forma previsível entre diferentes sistemas Unix e <em>Unix-like</em>.</div>
+    </article>
+
+  </section>
+</body>
+</html>

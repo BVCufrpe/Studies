@@ -1,0 +1,17 @@
+# Ambiente virtual Python do backend
+_app/.venv/
+
+# Banco de dados SQLite individual (gerado automaticamente localmente)
+_app/data/*.db
+_app/data/*.db-wal
+_app/data/*.db-shm
+_app/data/*.db-journal
+
+# Cache e arquivos temporários Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Arquivos de sistema / editor
+.DS_Store
+Thumbs.db
